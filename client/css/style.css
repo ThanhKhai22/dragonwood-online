@@ -1,0 +1,330 @@
+body { 
+    font-family: 'Segoe UI', Arial; 
+    background: #1e1e2f; 
+    color: #f1f1f1; 
+    padding: 20px; 
+}
+
+.card { 
+    border: 1px solid #444; 
+    padding: 10px; 
+    width: 80px; 
+    text-align: center; 
+    border-radius: 8px; 
+    cursor: pointer; 
+    background: #2c2c3e; 
+    transition: 0.2s; 
+    display: inline-block; 
+    margin: 5px; 
+}
+
+.card.selected { 
+    border: 2px solid #ffd700; 
+    box-shadow: 0 0 10px #ffd700; 
+}
+
+.monster { 
+    border: 2px solid crimson; 
+    padding: 15px; 
+    border-radius: 10px; 
+    width: 160px; 
+    text-align: center; 
+    background: #2c1f2f; 
+    margin: 10px; 
+}
+
+.dragon { 
+    border-color: orange; 
+    box-shadow: 0 0 15px orange; 
+}
+
+button { 
+    background: #3a3a5a; 
+    color: white; 
+    border: none; 
+    padding: 10px 15px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+}
+
+button:disabled { 
+    background: #555; 
+    opacity: 0.5; 
+}
+
+/* Hiệu ứng xúc xắc */
+.dice-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.95);
+    padding: 30px 40px;
+    border-radius: 24px;
+    z-index: 10000;
+    text-align: center;
+    border: 3px solid #ffd43b;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    min-width: 400px;
+    backdrop-filter: blur(5px);
+}
+
+.dice {
+    display: inline-block;
+    width: 70px;
+    height: 70px;
+    background: white;
+    border-radius: 12px;
+    margin: 10px;
+    text-align: center;
+    line-height: 70px;
+    font-size: 40px;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    animation: rollDice 0.3s ease-in-out;
+    color: #333;
+}
+
+@keyframes rollDice {
+    0% { transform: rotate(0deg) scale(1); opacity: 0.5; }
+    25% { transform: rotate(90deg) scale(1.1); }
+    50% { transform: rotate(180deg) scale(1.2); }
+    75% { transform: rotate(270deg) scale(1.1); }
+    100% { transform: rotate(360deg) scale(1); opacity: 1; }
+}
+
+.dice-total {
+    margin-top: 25px;
+    padding-top: 15px;
+    font-size: 20px;
+    color: #ddd;
+    font-weight: bold;
+    border-top: 1px solid #444;
+}
+
+
+.dice-close {
+    margin-top: 20px;
+    padding: 8px 20px;
+    background: #e74c3c;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.dice-close:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* Rules Modal Scrollbar */
+#rules-modal ::-webkit-scrollbar {
+    width: 8px;
+}
+
+#rules-modal ::-webkit-scrollbar-track {
+    background: #2c2c3e;
+    border-radius: 10px;
+}
+
+#rules-modal ::-webkit-scrollbar-thumb {
+    background: #9b59b6;
+    border-radius: 10px;
+}
+
+#rules-modal ::-webkit-scrollbar-thumb:hover {
+    background: #ffd43b;
+}
+
+/* Căn giữa tiêu đề */
+h1 {
+    text-align: center;
+    color: #ffd43b;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* Style cho nút đóng modal */
+.rules-close-btn {
+    background: #e74c3c;
+    border: none;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    font-size: 20px;
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.rules-close-btn:hover {
+    background: #c0392b;
+    transform: scale(1.05);
+}
+
+/* ========== CARD IMAGES ========== */
+.card-image {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    border-radius: 8px;
+    transition: transform 0.2s;
+    position: relative;
+}
+
+.card-image:hover {
+    transform: translateY(-5px);
+}
+
+/* Object fit để ảnh không bị méo */
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* ========== HOVER PREVIEW CARD ========== */
+.card-hover-preview {
+    position: fixed;
+    z-index: 99999;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-radius: 12px;
+    border: 3px solid #ffd43b;
+    background: #1e1e2e;
+    padding: 5px;
+}
+
+.card-hover-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+/* Kích thước preview */
+.card-hover-preview.large {
+    width: 240px;
+    height: 336px;
+}
+
+.card-hover-preview.medium {
+    width: 180px;
+    height: 252px;
+}
+
+.card-hover-preview.small {
+    width: 120px;
+    height: 168px;
+}
+
+/* Fix dropdown combo */
+#combo-select {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 9999 !important;
+    position: relative !important;
+}
+
+#combo-selection button {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    z-index: 9999 !important;
+    position: relative !important;
+}
+
+#combo-selection {
+    z-index: 9999 !important;
+    position: relative !important;
+}
+
+/* ========== SOUND CONTROL ========== */
+.sound-control {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+}
+
+.sound-icon {
+    width: 45px;
+    height: 45px;
+    background: #2c2c3e;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 24px;
+    border: 2px solid #ffd43b;
+    transition: all 0.2s;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.sound-icon:hover {
+    transform: scale(1.05);
+    background: #3a3a5a;
+}
+
+.sound-popup {
+    position: absolute;
+    bottom: 55px;
+    right: 0;
+    background: #1e1e2f;
+    border: 2px solid #ffd43b;
+    border-radius: 12px;
+    padding: 12px 16px;
+    width: 220px;
+    display: none;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+}
+
+.sound-popup.show {
+    display: flex;
+}
+
+.sound-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sound-group label {
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.sound-group input {
+    width: 100%;
+    cursor: pointer;
+    accent-color: #ffd43b;
+}
+
+.sound-group span {
+    font-size: 11px;
+    color: #aaa;
+    text-align: right;
+}
+
+.volume-value {
+    font-size: 11px;
+    color: #ffd43b;
+    text-align: right;
+    margin-top: 2px;
+}

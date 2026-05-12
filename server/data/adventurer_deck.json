@@ -1,0 +1,10 @@
+{
+  "cards": [
+    { "color": "red", "range": [1, 12], "count_per_value": 1 },
+    { "color": "blue", "range": [1, 12], "count_per_value": 1 },
+    { "color": "green", "range": [1, 12], "count_per_value": 1 },
+    { "color": "orange", "range": [1, 12], "count_per_value": 1 },
+    { "color": "purple", "range": [1, 12], "count_per_value": 1 },
+    { "special": "Lucky Ladybug", "effect": "Discard and draw 2 more", "count": 4 }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "creatures": [
+    { "id": "m1", "name": "Crazy Bats", "points": 1, "strike": 4, "stomp": 3, "scream": 3, "count": 4 },
+    { "id": "m2", "name": "Spooky Spiders", "points": 1, "strike": 3, "stomp": 3, "scream": 4, "count": 4 },
+    { "id": "m3", "name": "Fire Ants", "points": 2, "strike": 7, "stomp": 4, "scream": 6, "count": 2 },
+    { "id": "m4", "name": "Giggling Goblin", "points": 2, "strike": 5, "stomp": 7, "scream": 5, "count": 2 },
+    { "id": "m5", "name": "Wasps' Nest", "points": 2, "strike": 5, "stomp": 6, "scream": 7, "count": 2 },
+    { "id": "m6", "name": "Fierce Jaguar", "points": 3, "strike": 8, "stomp": 6, "scream": 8, "count": 2 },
+    { "id": "m7", "name": "Hungry Bear", "points": 3, "strike": 7, "stomp": 6, "scream": 9, "count": 2 },
+    { "id": "m8", "name": "Pack of Wolves", "points": 3, "strike": 6, "stomp": 7, "scream": 9, "count": 2 },
+    { "id": "m9", "name": "Wild Boar", "points": 3, "strike": 7, "stomp": 8, "scream": 7, "count": 2 },
+    { "id": "m10", "name": "Gigantic Python", "points": 4, "strike": 11, "stomp": 8, "scream": 10, "count": 1 },
+    { "id": "m11", "name": "Grumpy Troll", "points": 4, "strike": 9, "stomp": 11, "scream": 9, "count": 1 },
+    { "id": "m12", "name": "Secret Shadow", "points": 4, "strike": 10, "stomp": 8, "scream": 11, "count": 1 },
+    { "id": "m13", "name": "Gooey Glob", "points": 5, "strike": 14, "stomp": 9, "scream": 10, "count": 1 },
+    { "id": "m14", "name": "Angry Ogre", "points": 5, "strike": 9, "stomp": 12, "scream": 14, "count": 1 },
+    { "id": "m15", "name": "Blue Dragon", "points": 6, "strike": 13, "stomp": 10, "scream": 13, "count": 1, "is_dragon": true },
+    { "id": "m16", "name": "Orange Dragon", "points": 7, "strike": 11, "stomp": 15, "scream": 12, "count": 1, "is_dragon": true }
+  ],
+  "enhancements": [
+    { "id": "e1", "name": "Friendly Bunny", "strike": 4, "stomp": 4, "scream": 4, "effect": "Roll 1 extra die", "type": "once", "count": 1 },
+    { "id": "e2", "name": "Charmed Potion", "strike": 5, "stomp": 4, "scream": 5, "effect": "Use as any Adventurer card", "type": "once", "count": 1 },
+    { "id": "e3", "name": "Lightning Bolt", "strike": 7, "stomp": 5, "scream": 7, "effect": "Add 4 points to an attempt", "type": "once", "count": 1 },
+    { "id": "e4", "name": "Lucky Mushroom", "strike": 7, "stomp": 5, "scream": 7, "effect": "Re-roll 1 die", "type": "permanent", "count": 1 },
+    { "id": "e5", "name": "Magical Unicorn", "strike": 8, "stomp": 6, "scream": 8, "effect": "Add 1 point to all attempts", "type": "permanent", "count": 1 },
+    { "id": "e6", "name": "Silver Sword", "strike": 10, "stomp": 6, "scream": 7, "effect": "Add 2 points to all Strikes", "type": "permanent", "target": "strike", "count": 1 },
+    { "id": "e7", "name": "Bucket of Spinach", "strike": 7, "stomp": 10, "scream": 8, "effect": "Add 2 points to all Stomps", "type": "permanent", "target": "stomp", "count": 1 },
+    { "id": "e8", "name": "Ghost Disguise", "strike": 8, "stomp": 7, "scream": 10, "effect": "Add 2 points to all Screams", "type": "permanent", "target": "scream", "count": 1 },
+    { "id": "e9", "name": "Cloak of Darkness", "strike": 11, "stomp": 9, "scream": 11, "effect": "Add 2 points to all attempts", "type": "permanent", "count": 1 }
+  ],
+  "events": [
+    { "id": "v1", "name": "Quicksand", "effect": "Remove all enhancements in Landscape", "count": 1 },
+    { "id": "v2", "name": "Sunny Day", "effect": "All players draw 2 cards", "count": 1 },
+    { "id": "v3", "name": "Thunderstorm", "effect": "All players discard 1 card", "count": 1 },
+    { "id": "v4", "name": "Wind Storm", "effect": "All players pass 1 card to the right", "count": 1 }
+  ]
+}
